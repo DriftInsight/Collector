@@ -1,0 +1,37 @@
+name: 'DriftInsight Collector'
+description: 'Collect AI usage data from OpenAI and Anthropic, sync to DriftInsight for cost monitoring and drift detection'
+author: 'DriftInsight'
+branding:
+  icon: 'bar-chart-2'
+  color: 'blue'
+
+inputs:
+  providers:
+    description: 'Comma-separated list of providers to collect from (openai, anthropic)'
+    required: false
+    default: 'openai,anthropic'
+  openai_admin_key:
+    description: 'OpenAI Admin API Key (sk-admin-...). Required if collecting from OpenAI. Pass via secrets.'
+    required: false
+  anthropic_admin_key:
+    description: 'Anthropic Admin API Key (sk-ant-admin-...). Required if collecting from Anthropic. Pass via secrets.'
+    required: false
+  driftinsight_token:
+    description: 'DriftInsight API token (di_...). Get from your DriftInsight account page. Pass via secrets.'
+    required: true
+  days_back:
+    description: 'Days back to collect (1 = yesterday, 2 = two days ago). Range: 1-30.'
+    required: false
+    default: '1'
+
+outputs:
+  providers_synced:
+    description: 'Number of providers successfully synced'
+  total_cost_usd:
+    description: 'Total cost synced across all providers (USD)'
+  total_requests:
+    description: 'Total requests synced across all providers'
+
+runs:
+  using: 'node20'
+  main: 'dist/index.js'
