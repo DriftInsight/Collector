@@ -42,7 +42,7 @@ jobs:
 3. Key should start with `sk-admin-`
 
 **Anthropic:**
-1. Go to [console.anthropic.com/settings/admin-keys](https://console.anthropic.com/settings/admin-keys)
+1. Go to [platform.claude.com/settings/admin-keys](https://platform.claude.com/settings/admin-keys)
 2. Create a new Admin Key
 3. Key should start with `sk-ant-admin`
 
